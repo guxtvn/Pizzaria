@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizzaria do Gustavo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🍕 Pizzaria do Gustavo</h1>
+    <button id="carrinhoBtn" onclick="window.location.href='carrinho.html'">
+      🛒 Carrinho (<span id="contador">0</span>)
+    </button>
+  </header>
+
+  <main>
+    <div class="abas">
+      <button class="aba ativa" onclick="mostrarAba('pizzas')">🍕 Pizzas</button>
+      <button class="aba" onclick="mostrarAba('bebidas')">🥤 Bebidas</button>
+    </div>
+
+    <!-- Seção de Pizzas -->
+    <section id="pizzas" class="secao-cardapio">
+      <h2 class="titulo-secao">🍕 Pizzas</h2>
+      <div class="cardapio-pizzas"></div>
+    </section>
+
+    <!-- Seção de Bebidas -->
+    <section id="bebidas" class="secao-cardapio" style="display:none;">
+      <h2 class="titulo-secao">🥤 Bebidas</h2>
+      <div class="cardapio-bebidas"></div>
+    </section>
+
+    <!-- Modal meio a meio -->
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <h3>🍕 Escolha os dois sabores</h3>
+        <select id="sabor1"></select>
+        <select id="sabor2"></select>
+        <div class="botoes-modal">
+          <button id="confirmarMeio">Adicionar</button>
+          <button id="cancelarMeio">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

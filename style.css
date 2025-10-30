@@ -1,0 +1,420 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f7f7f7;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: #e63946;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#carrinhoBtn {
+  background: white;
+  color: #e63946;
+  border: 2px solid #e63946;
+  border-radius: 25px;
+  padding: 8px 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#carrinhoBtn:hover {
+  background: #e63946;
+  color: white;
+}
+
+/* ===== ABAS ===== */
+.abas {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.aba {
+  background: #eee;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 20px;
+  margin: 0 5px;
+  transition: 0.2s;
+}
+
+.aba.ativa {
+  background: #e63946;
+  color: white;
+}
+
+/* ===== PIZZAS ===== */
+.cardapio-pizzas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  width: 90%;
+  margin: auto;
+}
+
+.pizza-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: 0.2s;
+}
+
+.pizza-card:hover {
+  transform: scale(1.02);
+}
+
+.pizza-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.pizza-card .info {
+  padding: 15px;
+  text-align: center;
+}
+
+.pizza-card button {
+  margin: 5px;
+  background: #e63946;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pizza-card button:hover {
+  background: #d62828;
+}
+
+/* ===== BEBIDAS ===== */
+.cardapio-bebidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  width: 90%;
+  margin: auto;
+}
+
+.bebida-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: 0.2s;
+}
+
+.bebida-card:hover {
+  transform: scale(1.02);
+}
+
+.bebida-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  padding: 10px;
+  background: #fafafa;
+}
+
+.bebida-card .info {
+  padding: 10px;
+  text-align: center;
+}
+
+.bebida-card button {
+  margin: 5px;
+  background: #e63946;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.bebida-card button:hover {
+  background: #d62828;
+}
+
+/* ===== TITULOS ===== */
+.titulo-secao {
+  text-align: center;
+  color: #e63946;
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  border-bottom: 3px solid #e63946;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.secao-cardapio {
+  margin: 30px auto;
+  max-width: 1100px;
+  width: 95%;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  width: 90%;
+  max-width: 320px;
+}
+
+.modal-content h3 {
+  color: #e63946;
+}
+
+.modal-content select {
+  width: 100%;
+  padding: 8px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.botoes-modal {
+  display: flex;
+  justify-content: space-around;
+}
+
+.botoes-modal button {
+  background: #e63946;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  flex: 1;
+  margin: 5px;
+}
+
+.botoes-modal button:hover {
+  background: #d62828;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 1.3em;
+  }
+
+  #carrinhoBtn {
+    margin-top: 10px;
+    width: 90%;
+  }
+
+  .pizza-card img,
+  .bebida-card img {
+    height: 150px;
+  }
+
+  .modal-content {
+    width: 95%;
+    padding: 15px;
+  }
+}
+
+/* ======== ESTILO DO CARRINHO ======== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f7f7f7;
+  color: #333;
+}
+
+header {
+  background: #e63946;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.btn-carrinho {
+  text-decoration: none;
+  background: white;
+  color: #e63946;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-carrinho:hover {
+  background: #f1f1f1;
+}
+
+/* ======== CONTEÚDO PRINCIPAL ======== */
+.carrinho-page {
+  max-width: 600px;
+  margin: 30px auto;
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+#listaCarrinho {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+#listaCarrinho li {
+  background: #fff5f5;
+  margin-bottom: 10px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #f1c5c5;
+  transition: 0.2s;
+}
+
+#listaCarrinho li:hover {
+  background: #ffecec;
+}
+
+#listaCarrinho button {
+  background: none;
+  border: none;
+  color: #e63946;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* ======== TOTAL ======== */
+#total {
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-align: right;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+/* ======== CAMPOS DO CLIENTE ======== */
+.dados-cliente h3,
+.pagamento h3 {
+  color: #e63946;
+  margin-bottom: 8px;
+}
+
+.dados-cliente input,
+.dados-cliente textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+.dados-cliente textarea {
+  resize: none;
+}
+
+/* ======== PAGAMENTO ======== */
+.pagamento {
+  margin-top: 20px;
+  background: #fffaf8;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #f1c5c5;
+}
+
+.pagamento label {
+  display: block;
+  margin-bottom: 5px;
+  cursor: pointer;
+}
+
+#campoTroco {
+  margin-top: 10px;
+}
+
+#campoTroco input {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+}
+
+/* ======== BOTÃO WHATSAPP ======== */
+#enviar {
+  width: 100%;
+  background: #25d366;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 25px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+#enviar:hover {
+  background: #1ebe5d;
+}
+
+/* ======== RESPONSIVO ======== */
+@media (max-width: 600px) {
+  .carrinho-page {
+    margin: 20px;
+    padding: 15px;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  #total {
+    text-align: center;
+  }
+}

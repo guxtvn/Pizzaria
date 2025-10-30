@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Carrinho - Pizzaria do Gustavo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🛒 Meu Pedido</h1>
+    <a href="index.html" class="btn-carrinho">←</a>
+  </header>
+
+  <main class="carrinho-page">
+    <ul id="listaCarrinho"></ul>
+    <p id="total">Total: R$ 0,00</p>
+
+    <div class="dados-cliente">
+      <h3>📍 Endereço de Entrega</h3>
+      <input type="text" id="rua" placeholder="Rua" required>
+      <input type="text" id="numero" placeholder="Número" required>
+      <input type="text" id="bairro" placeholder="Bairro" required>
+      <input type="text" id="cep" placeholder="Cep" required>
+      <input type="text" id="complemento" placeholder="Complemento (opcional)">
+      
+      <h3>📝 Observações do Pedido</h3>
+      <textarea id="observacoes" placeholder="Ex: sem cebola, pouco queijo, retirar azeitona..." rows="3"></textarea>
+    </div>
+
+    <div class="pagamento">
+  <h3>💳 Forma de pagamento</h3>
+
+  <label><input type="radio" name="pagamento" value="Dinheiro" checked> Dinheiro</label><br>
+  <label><input type="radio" name="pagamento" value="Cartão de crédito"> Cartão de crédito</label><br>
+  <label><input type="radio" name="pagamento" value="Cartão de débito"> Cartão de débito</label><br>
+  <label><input type="radio" name="pagamento" value="Pix"> Pix</label>
+
+  <!-- Campo de troco -->
+  <div id="campoTroco" style="display:none; margin-top:10px;">
+    <label for="troco">Precisa de troco para quanto?</label><br>
+    <input type="number" id="troco" placeholder="Ex: 100">
+  </div>
+</div>
+
+    <button id="enviar">📲 Enviar Pedido pelo WhatsApp</button>
+  </main>
+
+  <script>
+    const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+const lista = document.getElementById('listaCarrinho');
+const totalElem = document.getElementById('total');
+let total = 0;
+
+// Lista os itens no carrinho
+carrinho.forEach((item, index) => {
+  total += item.preco;
+  const li = document.createElement('li');
+  li.innerHTML = `
+    ${item.nome} - R$ ${item.preco.toFixed(2)}
+    <button onclick="removerItem(${index})">❌</button>
+  `;
+  lista.appendChild(li);
+});
+
+// Mostra total
+totalElem.textContent = `Total: R$ ${total.toFixed(2)}`;
+
+// Função para remover item
+function removerItem(index) {
+  carrinho.splice(index, 1);
+  localStorage.setItem('carrinho', JSON.stringify(carrinho));
+  location.reload();
+}
+
+// Mostrar campo de troco se pagamento for em dinheiro
+const radiosPagamento = document.querySelectorAll('input[name="pagamento"]');
+const campoTroco = document.getElementById('campoTroco');
+radiosPagamento.forEach(radio => {
+  radio.addEventListener('change', () => {
+    campoTroco.style.display = radio.value === 'Dinheiro' ? 'block' : 'none';
+  });
+});
+
+// Botão enviar pedido
+document.getElementById('enviar').addEventListener('click', () => {
+  if (carrinho.length === 0) {
+    alert('Carrinho vazio!');
+    return;
+  }
+
+  const rua = document.getElementById('rua').value.trim();
+  const numero = document.getElementById('numero').value.trim();
+  const bairro = document.getElementById('bairro').value.trim();
+  const cep = document.getElementById('cep').value.trim();
+  const complemento = document.getElementById('complemento').value.trim();
+  const observacoes = document.getElementById('observacoes').value.trim();
+  const pagamento = document.querySelector('input[name="pagamento"]:checked')?.value || 'Não informado';
+  const troco = document.getElementById('troco')?.value || 'Não precisa de troco';
+
+  if (!rua || !numero || !bairro || !cep) {
+    alert('Por favor, preencha todos os campos obrigatórios do endereço!');
+    return;
+  }
+
+  const enderecoCompleto = `${rua}, ${numero} - ${bairro} (${cep})`;
+
+  const numeroWhatsApp = '5511973928667';
+
+  // Mensagem do pedido
+  const mensagemPedido = carrinho
+    .map(item => `🍕 ${item.nome} - R$ ${item.preco.toFixed(2)}`)
+    .join('\n');
+
+  const texto = 
+    `*🍕 Pedido da Pizzaria do Gustavo*\n\n` +
+    `${mensagemPedido}\n\n` +
+    `💰 Total: R$ ${total.toFixed(2)}\n` +
+    `💳 Pagamento: ${pagamento}\n` +
+    `💵 Troco: ${troco}\n\n` +
+    `📍 Endereço: ${enderecoCompleto}\n` +
+    (complemento ? `🏠 ${complemento}\n` : '') +
+    (observacoes ? `📝 Observações: ${observacoes}` : '');
+
+  // Codifica corretamente a mensagem para o WhatsApp
+  const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(texto)}`;
+
+  // Abre o WhatsApp
+  window.open(url, '_blank');
+});
+
+  </script>
+  
+</body>
+</html>
